@@ -1,0 +1,8 @@
+import { Link } from "react-router-dom";
+import { useCart } from "../hooks/useCart";
+
+export default function Cart() {
+  const { cart, removeFromCart, updateQuantity, total } = useCart();
+  if (!cart.length) return <section className="max-w-4xl mx-auto p-8 py-16 text-center"><h1 className="text-3xl font-bold">Your cart is empty</h1><Link to="/products" className="inline-block mt-5 text-indigo-700">Browse products</Link></section>;
+  return <main className="max-w-5xl mx-auto p-5 py-10"><h1 className="text-3xl font-bold mb-6">Your cart</h1><div className="space-y-4">{cart.map((item) => <article key={item.id} className="bg-white border rounded-xl p-4 flex flex-wrap items-center gap-4"><img src={item.image || "https://placehold.co/100x100?text=Item"} alt="" className="w-20 h-20 rounded-lg object-cover" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "https://placehold.co/100x100?text=Item"; }}/><div className="flex-1"><Link to={`/products/${item._id || item.id}`} className="font-semibold">{item.name}</Link><p>₹{Number(item.price).toLocaleString("en-IN")}</p></div><label>Quantity <input type="number" min="1" value={item.quantity} onChange={(e) => updateQuantity(item.id, e.target.value)} className="ml-2 w-20 border rounded p-2"/></label><button onClick={() => removeFromCart(item.id)} className="text-rose-700">Remove</button></article>)}</div><div className="mt-8 ml-auto max-w-sm rounded-xl bg-white border p-5"><p className="flex justify-between text-xl font-bold"><span>Total</span><span>₹{total.toLocaleString("en-IN")}</span></p><Link to="/checkout" className="block text-center mt-4 rounded-lg bg-indigo-600 text-white p-3">Continue to checkout</Link></div></main>;
+}
